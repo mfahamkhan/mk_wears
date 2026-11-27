@@ -1,12 +1,12 @@
 {
-  "projectId": "silver-striker-fdrm3",
-  "appId": "1:321043727509:web:c6c71cf9b63e471900879c",
-  "apiKey": "AIzaSyBPG_1UX79tInvkDoBEnZqAsvoE4pGej60",
-  "authDomain": "silver-striker-fdrm3.firebaseapp.com",
+  "projectId": "silver-striker-fdrm3-df126",
+  "appId": "1:139874156610:web:bf75e0aeae5fbcbe4f2ddb",
+  "apiKey": "AIzaSyB8_kgBndEhGOh9NQB2bbCjjV0GU4Fv6dk",
+  "authDomain": "silver-striker-fdrm3-df126.firebaseapp.com",
   "firestoreDatabaseId": "ai-studio-c05b64cc-5b05-4425-8950-55ca2cc26075",
-  "storageBucket": "silver-striker-fdrm3.firebasestorage.app",
-  "messagingSenderId": "321043727509",
-  "measurementId": "",
+   "storageBucket": "silver-striker-fdrm3-df126.firebasestorage.app",
+  "messagingSenderId": "139874156610",
+   "measurementId": "G-82VE6DQNJL",
   "oAuthClientId": "321043727509-g7h5ina5m3imcnj6sfhn9g5a34bgdrpl.apps.googleusercontent.com",
   "recaptchaSiteKey": ""
 }
