@@ -1,0 +1,64 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.admin == true ||
+        request.auth.token.email == 'maazkamilsangal@gmail.com' ||
+        request.auth.token.email == 'muhammadfahammkhan321@gmail.com'
+      );
+    }
+
+    function isValidImageUpload() {
+      return request.resource != null
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp|gif)');
+    }
+
+    // Publicly readable catalog & brand assets; admin-only write
+    match /products/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidImageUpload();
+    }
+
+    match /categories/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidImageUpload();
+    }
+
+    match /brand/{allPaths=**} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidImageUpload();
+    }
+
+    // Customer review & refund uploads scoped to user UID
+    match /reviews/{userId}/{allPaths=**} {
+      allow read: if true;
+      allow write: if isVerified() && request.auth.uid == userId && isValidImageUpload();
+    }
+
+    match /refunds/{userId}/{allPaths=**} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow write: if isVerified() && request.auth.uid == userId && isValidImageUpload();
+    }
+
+    // Chat attachments scoped to uploader or admin
+    match /chat/{conversationId}/{userId}/{allPaths=**} {
+      allow read: if isSignedIn();
+      allow write: if isVerified() && (request.auth.uid == userId || isAdmin()) && isValidImageUpload();
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

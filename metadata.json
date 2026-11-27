@@ -1,0 +1,8 @@
+{
+  "name": "MK wears",
+  "description": "Contemporary wearable apparel, menswear, womenswear, and everyday essentials across Pakistan with Cash on Delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
